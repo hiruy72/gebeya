@@ -16,7 +16,7 @@ export function FeedCard(props: { post: FeedPost }): React.ReactElement {
           verificationStatus={props.post.seller.verification_status}
         />
         <Link href={`/post/${props.post.id}`} asChild>
-          <Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Open post: ${props.post.title}`}>
             <Text className="text-text text-base font-semibold mt-2">{props.post.title}</Text>
             {props.post.price != null ? (
               <Text className="text-cyan mt-1">
