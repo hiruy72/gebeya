@@ -15,7 +15,10 @@
     "test": "jest --ci",
     "test:watch": "jest --watch",
     "test:coverage": "jest --ci --coverage",
-    "test:lib": "vitest run"
+    "test:lib": "vitest run",
+    "docker:web": "docker compose up web --build",
+    "docker:web:dev": "docker compose --profile dev up web-dev --build",
+    "docker:checks": "docker compose --profile ci run --rm checks"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",

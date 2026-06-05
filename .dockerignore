@@ -1,0 +1,16 @@
+node_modules
+web/node_modules
+.expo
+.git
+.gitignore
+dist
+web/dist
+coverage
+*.log
+.env
+.env.local
+.env.*.local
+**/.DS_Store
+android
+ios
+terminals
