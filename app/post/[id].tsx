@@ -9,6 +9,7 @@ import { VerifiedBadge } from '../../components/profile/VerifiedBadge';
 import { Avatar } from '../../components/ui/Avatar';
 import { Button } from '../../components/ui/Button';
 import { toggleSave } from '../../lib/services/postService';
+import { sharePost } from '../../lib/linking';
 import type { HotelMetadata, RestaurantMetadata, RetailMetadata, ServiceMetadata } from '../../types';
 
 export default function PostScreen(): React.ReactElement {
@@ -82,7 +83,13 @@ export default function PostScreen(): React.ReactElement {
               <Text className="text-textMuted text-xs mt-1">{post.seller.business_category ?? ''}</Text>
             </View>
           </Pressable>
-          <Button title={saved ? 'Saved' : 'Save'} variant="outline" loading={saving} onPress={() => void onToggleSave()} />
+          <View className="flex-row gap-2">
+            {userId === post.seller_id ? (
+              <Button title="Edit" variant="ghost" onPress={() => router.push(`/post/edit/${post.id}`)} />
+            ) : null}
+            <Button title="Share" variant="ghost" onPress={() => void sharePost(post.id, post.title)} />
+            <Button title={saved ? 'Saved' : 'Save'} variant="outline" loading={saving} onPress={() => void onToggleSave()} />
+          </View>
         </View>
 
         <Text className="text-text text-2xl font-bold px-4 mt-3">{post.title}</Text>
