@@ -1,0 +1,22 @@
+name: Schema check
+
+on:
+  push:
+    paths:
+      - 'supabase/**'
+  pull_request:
+    paths:
+      - 'supabase/**'
+
+jobs:
+  validate-sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify schema and migrations exist
+        run: |
+          test -f supabase/schema.sql
+          test -f supabase/seed.sql
+          if [ -d supabase/migrations ]; then
+            ls supabase/migrations/*.sql
+          fi
