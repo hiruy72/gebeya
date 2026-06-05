@@ -9,7 +9,9 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { useFollowStore } from '../../stores/followStore';
 import { useRouter } from 'expo-router';
-import { getFollowersList, getFollowingList, getSavedPosts, updateProfileRow } from '../../lib/queries';
+import { updateProfile } from '../../lib/services/authService';
+import { getSavedPosts } from '../../lib/services/feedService';
+import { getFollowersList, getFollowingList } from '../../lib/services/sellerService';
 import type { Profile } from '../../types';
 import { FeedCard } from '../../components/feed/FeedCard';
 import { Ionicons } from '@expo/vector-icons';
@@ -182,7 +184,7 @@ export default function ProfileScreen(): React.ReactElement {
               <Button
                 title="Save"
                 onPress={async () => {
-                  await updateProfileRow(userId, {
+                  await updateProfile(userId, {
                     display_name: draft.display_name,
                     bio: draft.bio || null,
                     phone: draft.phone || null,

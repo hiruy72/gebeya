@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Text, View, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeScreen } from '../../components/layout/SafeScreen';
-import { getAdminDashboardStats } from '../../lib/queries';
+import { getAdminDashboardStats } from '../../lib/services/adminService';
 import type { AdminDashboardStats } from '../../types';
 
 export default function AdminDashboardScreen(): React.ReactElement {

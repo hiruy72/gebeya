@@ -11,7 +11,7 @@ import { authCardStyle } from '../../components/auth/authCardStyle';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { debounce } from '../../lib/utils';
-import { checkUsernameAvailable, createProfileRow } from '../../lib/queries';
+import { checkUsernameAvailable, createProfile } from '../../lib/services/authService';
 import type { BusinessCategory, Profile } from '../../types';
 
 const schema = z.object({
@@ -87,7 +87,7 @@ export default function RegisterScreen(): React.ReactElement {
       posts_count: 0,
       created_at: new Date().toISOString(),
     };
-    await createProfileRow(profile);
+    await createProfile(profile);
     if (mode === 'seller') router.replace('/verification/apply');
     else router.replace('/');
   });

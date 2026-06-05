@@ -8,7 +8,7 @@ import { ImageCarousel } from '../../components/feed/ImageCarousel';
 import { VerifiedBadge } from '../../components/profile/VerifiedBadge';
 import { Avatar } from '../../components/ui/Avatar';
 import { Button } from '../../components/ui/Button';
-import { toggleSave } from '../../lib/queries';
+import { toggleSave } from '../../lib/services/postService';
 import type { HotelMetadata, RestaurantMetadata, RetailMetadata, ServiceMetadata } from '../../types';
 
 export default function PostScreen(): React.ReactElement {

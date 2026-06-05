@@ -8,7 +8,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { uploadPrivateVerificationDocFromUri } from '../../lib/storage';
-import { submitVerificationRequest } from '../../lib/queries';
+import { submitVerificationRequest } from '../../lib/services/verificationService';
 import type { OwnerIdType } from '../../types';
 
 const step1Schema = z.object({

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FeedPost } from '../types';
-import { getFollowingFeed, getForYouFeed } from '../lib/queries';
+import { getFollowingFeed, getForYouFeed } from '../lib/services/feedService';
 import { useFeedStore } from '../stores/feedStore';
 import { useFollowStore } from '../stores/followStore';
 

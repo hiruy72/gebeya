@@ -7,7 +7,7 @@ import { useNotificationStore } from '../../stores/notificationStore';
 import { Avatar } from '../ui/Avatar';
 import { Button } from '../ui/Button';
 import { supabase } from '../../lib/supabase';
-import { followSeller, getSellerProfile } from '../../lib/queries';
+import { followSeller, getSellerProfile } from '../../lib/services/sellerService';
 import { useEffect, useState } from 'react';
 
 export function NotificationItem(props: { item: Notification }): React.ReactElement {

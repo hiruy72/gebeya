@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FeedPost, Post } from '../types';
-import { getPostById } from '../lib/queries';
+import { getPostById } from '../lib/services/postService';
 import { useFollowStore } from '../stores/followStore';
 
 export function usePost(postId: string | undefined, viewerId: string | null): {

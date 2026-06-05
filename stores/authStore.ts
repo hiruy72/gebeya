@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Profile } from '../types';
 import { supabase } from '../lib/supabase';
-import { getSellerProfile } from '../lib/queries';
+import { getSellerProfile } from '../lib/services/sellerService';
 
 interface AuthStore {
   userId: string | null;

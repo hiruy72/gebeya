@@ -4,7 +4,7 @@ import {
   getNotifications,
   markNotificationReadOne,
   markNotificationsRead,
-} from '../lib/queries';
+} from '../lib/services/notificationService';
 import { supabase } from '../lib/supabase';
 
 interface NotificationStoreState {

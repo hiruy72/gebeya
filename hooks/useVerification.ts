@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { VerificationRequest, VerificationStatus } from '../types';
-import { getLatestVerificationRequestForSeller, getSellerProfile } from '../lib/queries';
+import {
+  getLatestVerificationRequestForSeller,
+} from '../lib/services/verificationService';
+import { getSellerProfile } from '../lib/services/sellerService';
 import { supabase } from '../lib/supabase';
 
 export function useVerification(sellerId: string | null): {

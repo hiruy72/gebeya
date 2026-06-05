@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Post, Profile } from '../types';
-import { getSellerPosts, getSellerProfile } from '../lib/queries';
+import { getSellerPosts, getSellerProfile } from '../lib/services/sellerService';
 import { useFollowStore } from '../stores/followStore';
 
 export function useSellerProfile(sellerId: string | undefined): {

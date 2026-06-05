@@ -3,7 +3,7 @@ import {
   checkIsFollowing,
   followSeller,
   unfollowSeller,
-} from '../lib/queries';
+} from '../lib/services/sellerService';
 import { supabase } from '../lib/supabase';
 
 interface FollowStoreState {

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Image, Modal, Pressable, Text, View, type GestureResponderEvent } from 'react-native';
 import type { Profile, VerificationRequest } from '../../types';
-import { approveVerification, rejectVerification } from '../../lib/queries';
+import { approveVerification, rejectVerification } from '../../lib/services/verificationService';
 import { getSignedVerificationUrl } from '../../lib/storage';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';

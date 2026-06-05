@@ -10,7 +10,7 @@ import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { StudioImagePicker } from './ImagePicker';
 import { buildPostMediaFromUrls, uploadPublicImageFromUri } from '../../lib/storage';
-import { insertPostRow } from '../../lib/queries';
+import { createPost } from '../../lib/services/postService';
 
 const baseSchema = z.object({
   title: z.string().min(2),
@@ -109,7 +109,7 @@ export function PostForm(props: { sellerId: string; businessCategory: BusinessCa
         setProgress(Math.round((i / uris.length) * 100));
       }
       const media = buildPostMediaFromUrls(urls);
-      await insertPostRow({
+      await createPost({
         seller_id: props.sellerId,
         title: values.title,
         price: Number(values.price),

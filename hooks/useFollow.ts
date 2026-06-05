@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { checkIsFollowing, followSeller, unfollowSeller } from '../lib/queries';
+import { checkIsFollowing, followSeller, unfollowSeller } from '../lib/services/sellerService';
 import { supabase } from '../lib/supabase';
 import { useFollowStore } from '../stores/followStore';
 

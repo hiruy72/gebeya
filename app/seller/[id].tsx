@@ -6,7 +6,7 @@ import { useSellerProfile } from '../../hooks/useSellerProfile';
 import { useAuth } from '../../hooks/useAuth';
 import { ProfileHeader } from '../../components/profile/ProfileHeader';
 import { PostGrid } from '../../components/profile/PostGrid';
-import { getFollowersList, getFollowingList } from '../../lib/queries';
+import { getFollowersList, getFollowingList } from '../../lib/services/sellerService';
 import type { Profile } from '../../types';
 import { useFollowStore } from '../../stores/followStore';
 

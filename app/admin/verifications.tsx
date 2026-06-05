@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeScreen } from '../../components/layout/SafeScreen';
-import { getPendingVerifications } from '../../lib/queries';
+import { getPendingVerifications } from '../../lib/services/verificationService';
 import { AdminVerificationCard } from '../../components/verification/AdminVerificationCard';
 import { useAuth } from '../../hooks/useAuth';
 import type { Profile, VerificationRequest } from '../../types';
