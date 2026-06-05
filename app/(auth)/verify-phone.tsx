@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Text, View, TextInput, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { supabase } from '../../lib/supabase';
-import { SafeScreen } from '../../components/layout/SafeScreen';
+import { AuthScreenShell } from '../../components/auth/AuthScreenShell';
+import { AuthBrandHeader } from '../../components/auth/AuthBrandHeader';
+import { authCardStyle } from '../../components/auth/authCardStyle';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 
@@ -45,16 +47,21 @@ export default function VerifyPhoneScreen(): React.ReactElement {
   };
 
   return (
-    <SafeScreen>
-      <View className="px-6 pt-8">
-        <Text className="text-text text-2xl font-bold">Verify phone</Text>
-        <Text className="text-textMuted mt-2">We will send a 6-digit code to your phone.</Text>
+    <AuthScreenShell center>
+      <AuthBrandHeader
+        icon="phone-portrait-outline"
+        title="Verify phone"
+        subtitle="We will text you a 6-digit code to sign in securely."
+      />
 
-        <Input label="Phone (E.164)" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
-
+      <View style={authCardStyle} className="w-full px-6 py-7">
+        <Input label="Phone number" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
         <Button title="Send code" onPress={() => void sendOtp()} />
 
-        <View className="flex-row justify-between mt-8">
+        <Text className="text-textMuted text-xs font-semibold uppercase tracking-wider text-center mt-6 mb-3">
+          Enter code
+        </Text>
+        <View className="flex-row justify-between gap-2">
           {digits.map((d, i) => (
             <TextInput
               key={i}
@@ -62,23 +69,27 @@ export default function VerifyPhoneScreen(): React.ReactElement {
               onChangeText={(t: string) => setDigit(i, t)}
               keyboardType="number-pad"
               maxLength={1}
-              className="w-12 h-14 rounded-xl border border-border bg-surface text-center text-text text-xl"
+              className="flex-1 min-w-0 h-14 rounded-2xl border border-border bg-surface text-center text-text text-xl font-bold"
             />
           ))}
         </View>
 
-        {error ? <Text className="text-error mt-3">{error}</Text> : null}
+        {error ? (
+          <Text className="text-error text-sm mt-3 text-center" accessibilityLiveRegion="polite">
+            {error}
+          </Text>
+        ) : null}
 
         <View className="mt-6">
-          <Button title="Verify" onPress={() => void verify()} disabled={otp.length !== 6} />
+          <Button title="Continue" onPress={() => void verify()} disabled={otp.length !== 6} />
         </View>
-
-        <Pressable className="mt-6 items-center" disabled={seconds > 0} onPress={() => void sendOtp()}>
-          <Text className={seconds > 0 ? 'text-textFaint' : 'text-cyan'}>
-            {seconds > 0 ? `Resend in ${seconds}s` : 'Resend code'}
-          </Text>
-        </Pressable>
       </View>
-    </SafeScreen>
+
+      <Pressable className="mt-6 py-2" disabled={seconds > 0} onPress={() => void sendOtp()}>
+        <Text className={`text-center text-sm ${seconds > 0 ? 'text-textFaint' : 'text-cyan font-semibold'}`}>
+          {seconds > 0 ? `Resend in ${seconds}s` : 'Resend code'}
+        </Text>
+      </Pressable>
+    </AuthScreenShell>
   );
 }

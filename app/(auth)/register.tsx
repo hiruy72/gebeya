@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Text, View, Pressable } from 'react-native';
-import { useRouter } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { z } from 'zod';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { supabase } from '../../lib/supabase';
-import { SafeScreen } from '../../components/layout/SafeScreen';
+import { AuthScreenShell } from '../../components/auth/AuthScreenShell';
+import { AuthBrandHeader } from '../../components/auth/AuthBrandHeader';
+import { authCardStyle } from '../../components/auth/authCardStyle';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { debounce } from '../../lib/utils';
@@ -75,7 +77,7 @@ export default function RegisterScreen(): React.ReactElement {
       header_url: null,
       is_seller: mode === 'seller',
       is_admin: false,
-      verification_status: mode === 'seller' ? 'unverified' : 'unverified',
+      verification_status: 'unverified',
       verification_submitted_at: null,
       verification_reviewed_at: null,
       verification_rejection_reason: null,
@@ -91,40 +93,53 @@ export default function RegisterScreen(): React.ReactElement {
   });
 
   return (
-    <SafeScreen>
-      <View className="px-6 pt-8 pb-10">
-        <Text className="text-text text-2xl font-bold">Create your account</Text>
-        <View className="flex-row mt-4 gap-2">
-          <Pressable
-            onPress={() => setMode('buyer')}
-            className={`flex-1 py-3 rounded-xl border ${mode === 'buyer' ? 'border-cyan bg-cyanSubtle' : 'border-border bg-surface'}`}
-          >
-            <Text className={`text-center font-semibold ${mode === 'buyer' ? 'text-cyan' : 'text-textMuted'}`}>
-              I am a Buyer
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => setMode('seller')}
-            className={`flex-1 py-3 rounded-xl border ${mode === 'seller' ? 'border-cyan bg-cyanSubtle' : 'border-border bg-surface'}`}
-          >
-            <Text className={`text-center font-semibold ${mode === 'seller' ? 'text-cyan' : 'text-textMuted'}`}>
-              I am a Seller
-            </Text>
-          </Pressable>
-        </View>
+    <AuthScreenShell>
+      <AuthBrandHeader
+        icon="person-add-outline"
+        title="Join Gebeya"
+        subtitle="Buy from trusted locals or open your shop in minutes."
+      />
 
+      <View className="w-full flex-row p-1.5 rounded-2xl bg-surface border border-border mb-5">
+        {(['buyer', 'seller'] as const).map((m) => (
+          <Pressable
+            key={m}
+            onPress={() => setMode(m)}
+            className={`flex-1 py-3 rounded-xl ${mode === m ? 'bg-cyan' : ''}`}
+          >
+            <Text className={`text-center text-sm font-bold capitalize ${mode === m ? 'text-white' : 'text-textMuted'}`}>
+              {m}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <View style={authCardStyle} className="w-full px-6 py-6">
         <Controller
           control={form.control}
           name="email"
           render={({ field }) => (
-            <Input label="Email" value={field.value ?? ''} onChangeText={field.onChange} keyboardType="email-address" autoCapitalize="none" error={form.formState.errors.email?.message} />
+            <Input
+              label="Email"
+              value={field.value ?? ''}
+              onChangeText={field.onChange}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              error={form.formState.errors.email?.message}
+            />
           )}
         />
         <Controller
           control={form.control}
           name="password"
           render={({ field }) => (
-            <Input label="Password" value={field.value ?? ''} onChangeText={field.onChange} secureTextEntry error={form.formState.errors.password?.message} />
+            <Input
+              label="Password"
+              value={field.value ?? ''}
+              onChangeText={field.onChange}
+              secureTextEntry
+              error={form.formState.errors.password?.message}
+            />
           )}
         />
         <Controller
@@ -143,39 +158,52 @@ export default function RegisterScreen(): React.ReactElement {
             />
           )}
         />
-        {usernameOk === false ? <Text className="text-error text-xs mb-2">Username taken</Text> : null}
-        {usernameOk === true ? <Text className="text-success text-xs mb-2">Username available</Text> : null}
-
+        {usernameOk === false ? <Text className="text-error text-xs mb-2 text-center">Username taken</Text> : null}
+        {usernameOk === true ? <Text className="text-success text-xs mb-2 text-center">Available</Text> : null}
         <Controller
           control={form.control}
           name="display_name"
           render={({ field }) => (
-            <Input label="Display name" value={field.value ?? ''} onChangeText={field.onChange} error={form.formState.errors.display_name?.message} />
+            <Input
+              label="Display name"
+              value={field.value ?? ''}
+              onChangeText={field.onChange}
+              error={form.formState.errors.display_name?.message}
+            />
           )}
         />
         <Controller
           control={form.control}
           name="phone"
           render={({ field }) => (
-            <Input label="Phone" value={field.value ?? ''} onChangeText={field.onChange} keyboardType="phone-pad" error={form.formState.errors.phone?.message} />
+            <Input
+              label="Phone"
+              value={field.value ?? ''}
+              onChangeText={field.onChange}
+              keyboardType="phone-pad"
+              error={form.formState.errors.phone?.message}
+            />
           )}
         />
-
         {mode === 'seller' ? (
-          <View className="mb-3">
-            <Text className="text-textMuted text-sm mb-2">Business category</Text>
+          <View className="mb-2">
+            <Text className="text-textMuted text-sm font-medium text-center mb-2">Category</Text>
             <Controller
               control={form.control}
               name="business_category"
               render={({ field }) => (
-                <View className="flex-row flex-wrap gap-2">
+                <View className="flex-row flex-wrap gap-2 justify-center">
                   {(['restaurant', 'hotel', 'retail', 'service', 'other'] as const).map((c) => (
                     <Pressable
                       key={c}
                       onPress={() => field.onChange(c)}
-                      className={`px-3 py-2 rounded-full border ${field.value === c ? 'border-cyan bg-cyanSubtle' : 'border-border bg-surface'}`}
+                      className={`px-3 py-2 rounded-full border ${
+                        field.value === c ? 'border-cyan bg-cyanSubtle' : 'border-border bg-surface'
+                      }`}
                     >
-                      <Text className={field.value === c ? 'text-cyan' : 'text-textMuted'}>{c}</Text>
+                      <Text className={`text-sm capitalize ${field.value === c ? 'text-cyan font-semibold' : 'text-textMuted'}`}>
+                        {c}
+                      </Text>
                     </Pressable>
                   ))}
                 </View>
@@ -183,10 +211,21 @@ export default function RegisterScreen(): React.ReactElement {
             />
           </View>
         ) : null}
+      </View>
 
-        {error ? <Text className="text-error mb-3">{error}</Text> : null}
+      {error ? <Text className="text-error text-sm mt-4 text-center">{error}</Text> : null}
+      <View className="w-full mt-5">
         <Button title="Create account" onPress={() => void onSubmit()} />
       </View>
-    </SafeScreen>
+
+      <View className="mt-6 flex-row justify-center items-center pb-2">
+        <Text className="text-textMuted text-sm">Have an account? </Text>
+        <Link href="/(auth)/login" asChild>
+          <Pressable hitSlop={8}>
+            <Text className="text-cyan text-sm font-bold">Sign in</Text>
+          </Pressable>
+        </Link>
+      </View>
+    </AuthScreenShell>
   );
 }

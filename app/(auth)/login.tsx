@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Text, View, Pressable } from 'react-native';
+import { ui } from '../../lib/uiStyles';
 import { Link, useRouter } from 'expo-router';
 import { z } from 'zod';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { supabase } from '../../lib/supabase';
-import { SafeScreen } from '../../components/layout/SafeScreen';
+import { AuthScreenShell } from '../../components/auth/AuthScreenShell';
+import { AuthBrandHeader } from '../../components/auth/AuthBrandHeader';
+import { authCardStyle } from '../../components/auth/authCardStyle';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
-import { appName } from '../../constants/theme';
 
 const schema = z.object({
   email: z.string().email(),
@@ -33,57 +35,57 @@ export default function LoginScreen(): React.ReactElement {
   });
 
   return (
-    <SafeScreen>
-      <View className="px-6 pt-10">
-        <Text className="text-text text-4xl font-black">{appName.latin}</Text>
-        <Text className="text-cyan text-3xl font-bold mt-1">{appName.amharic}</Text>
-        <Text className="text-textMuted mt-2">{appName.tagline}</Text>
+    <AuthScreenShell center>
+      <AuthBrandHeader title="Welcome back" subtitle="Sign in to discover local sellers and deals near you." />
 
-        <View className="mt-10">
-          <Controller
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <Input
-                label="Email"
-                value={field.value}
-                onChangeText={field.onChange}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                error={form.formState.errors.email?.message}
-              />
-            )}
-          />
-          <Controller
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <Input
-                label="Password"
-                value={field.value}
-                onChangeText={field.onChange}
-                secureTextEntry
-                error={form.formState.errors.password?.message}
-              />
-            )}
-          />
-          {error ? <Text className="text-error mb-3">{error}</Text> : null}
-          <Button title="Sign in" onPress={() => void onEmailLogin()} />
-        </View>
-
-        <Pressable className="mt-6" onPress={() => router.push('/(auth)/verify-phone')}>
-          <Text className="text-cyan text-center font-semibold">Continue with Phone</Text>
-        </Pressable>
-
-        <View className="mt-8 flex-row justify-center">
-          <Text className="text-textMuted">Don&apos;t have an account? </Text>
-          <Link href="/(auth)/register" asChild>
-            <Pressable>
-              <Text className="text-cyan font-semibold">Register</Text>
-            </Pressable>
-          </Link>
-        </View>
+      <View style={authCardStyle} className="w-full px-6 py-7">
+        <Controller
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <Input
+              label="Email"
+              value={field.value ?? ''}
+              onChangeText={field.onChange}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              error={form.formState.errors.email?.message}
+            />
+          )}
+        />
+        <Controller
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <Input
+              label="Password"
+              value={field.value ?? ''}
+              onChangeText={field.onChange}
+              secureTextEntry
+              error={form.formState.errors.password?.message}
+            />
+          )}
+        />
+        {error ? (
+          <Text style={[ui.textError, { fontSize: 14, marginBottom: 12, textAlign: 'center' }]} accessibilityLiveRegion="polite">
+            {error}
+          </Text>
+        ) : null}
+        <Button title="Sign in" onPress={() => void onEmailLogin()} />
       </View>
-    </SafeScreen>
+
+      <Pressable style={{ marginTop: 28, paddingVertical: 8 }} onPress={() => router.push('/(auth)/verify-phone')}>
+        <Text style={[ui.textAccent, { textAlign: 'center', fontWeight: '600', fontSize: 15 }]}>Use phone instead</Text>
+      </Pressable>
+
+      <View style={{ marginTop: 12, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={[ui.textMuted, { fontSize: 14 }]}>New here? </Text>
+        <Link href="/(auth)/register" asChild>
+          <Pressable hitSlop={8}>
+            <Text style={[ui.textAccent, { fontSize: 14, fontWeight: '700' }]}>Create account</Text>
+          </Pressable>
+        </Link>
+      </View>
+    </AuthScreenShell>
   );
 }
