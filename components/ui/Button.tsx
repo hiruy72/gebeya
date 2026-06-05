@@ -1,5 +1,6 @@
-import { Text, Pressable, ActivityIndicator } from 'react-native';
+import { Text, Pressable, ActivityIndicator, type ViewStyle, type TextStyle } from 'react-native';
 import type { ReactNode } from 'react';
+import { colors } from '../../constants/theme';
 
 export function Button(props: {
   title: string;
@@ -11,37 +12,51 @@ export function Button(props: {
   left?: ReactNode;
 }): React.ReactElement {
   const { title, onPress, variant = 'primary', disabled, loading, className, left } = props;
-  const base =
-    'rounded-xl px-4 py-3 flex-row items-center justify-center border border-border';
-  const styles =
+
+  const containerStyle: ViewStyle =
     variant === 'primary'
-      ? 'bg-cyan active:opacity-90'
+      ? { backgroundColor: colors.cyan, borderColor: colors.cyan }
       : variant === 'outline'
-        ? 'bg-transparent border-cyan'
+        ? { backgroundColor: colors.card, borderColor: colors.cyan }
         : variant === 'danger'
-          ? 'bg-errorSubtle border-error'
-          : 'bg-transparent border-transparent';
-  const text =
+          ? { backgroundColor: colors.errorSubtle, borderColor: colors.error }
+          : { backgroundColor: 'transparent', borderColor: 'transparent' };
+
+  const labelStyle: TextStyle =
     variant === 'primary'
-      ? 'text-background font-semibold'
+      ? { color: colors.onAccent, fontWeight: '700' }
       : variant === 'outline'
-        ? 'text-cyan font-semibold'
+        ? { color: colors.cyan, fontWeight: '700' }
         : variant === 'danger'
-          ? 'text-error font-semibold'
-          : 'text-text font-medium';
+          ? { color: colors.error, fontWeight: '600' }
+          : { color: colors.text, fontWeight: '500' };
+
   return (
     <Pressable
       accessibilityRole="button"
       disabled={disabled || loading}
       onPress={onPress}
-      className={`${base} ${styles} ${disabled ? 'opacity-40' : ''} ${className ?? ''}`}
+      className={className}
+      style={[
+        {
+          borderRadius: 16,
+          paddingHorizontal: 16,
+          paddingVertical: 16,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderWidth: 1,
+          opacity: disabled ? 0.4 : 1,
+        },
+        containerStyle,
+      ]}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? '#0A0A0A' : '#00FFFF'} />
+        <ActivityIndicator color={variant === 'primary' ? colors.onAccent : colors.cyan} />
       ) : (
         <>
           {left}
-          <Text className={`${text} ${left ? 'ml-2' : ''}`}>{title}</Text>
+          <Text style={[labelStyle, left ? { marginLeft: 8 } : undefined]}>{title}</Text>
         </>
       )}
     </Pressable>

@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../../stores/authStore';
 import { useNotificationStore } from '../../stores/notificationStore';
+import { colors } from '../../constants/theme';
 
 export default function TabsLayout(): React.ReactElement {
   const profile = useAuthStore((s) => s.profile);
@@ -18,11 +19,13 @@ export default function TabsLayout(): React.ReactElement {
       screenOptions={{
         headerShown: true,
         headerTitle: 'Gebeya (ገበያ)',
-        headerStyle: { backgroundColor: '#0A0A0A' },
-        headerTintColor: '#FFFFFF',
-        tabBarStyle: { backgroundColor: '#141414', borderTopColor: '#2A2A2A' },
-        tabBarActiveTintColor: '#00FFFF',
-        tabBarInactiveTintColor: '#888888',
+        headerStyle: { backgroundColor: colors.background },
+        headerTintColor: colors.text,
+        headerTitleStyle: { color: colors.text, fontWeight: '600' },
+        headerShadowVisible: false,
+        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border },
+        tabBarActiveTintColor: colors.cyan,
+        tabBarInactiveTintColor: colors.textMuted,
       }}
     >
       <Tabs.Screen

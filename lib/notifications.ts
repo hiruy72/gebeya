@@ -1,31 +1,63 @@
-import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { supabase } from './supabase';
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: false,
-    shouldSetBadge: true,
-  }),
-});
+/** Remote push is not available in Expo Go (SDK 53+). Avoid loading expo-notifications at import time. */
+function isPushSupported(): boolean {
+  if (Platform.OS === 'web') return false;
+  return Constants.appOwnership !== 'expo';
+}
+
+async function getNotificationsModule() {
+  if (!isPushSupported()) return null;
+  try {
+    return await import('expo-notifications');
+  } catch {
+    return null;
+  }
+}
+
+let handlerConfigured = false;
+
+async function ensureNotificationHandler(): Promise<void> {
+  if (handlerConfigured || !isPushSupported()) return;
+  const Notifications = await getNotificationsModule();
+  if (!Notifications) return;
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldPlaySound: false,
+      shouldSetBadge: true,
+      shouldShowBanner: true,
+      shouldShowList: true,
+    }),
+  });
+  handlerConfigured = true;
+}
 
 export async function registerForPushNotificationsAsync(): Promise<string | null> {
-  if (Platform.OS === 'web') return null;
-  const { status: existing } = await Notifications.getPermissionsAsync();
-  let finalStatus = existing;
-  if (existing !== 'granted') {
-    const { status } = await Notifications.requestPermissionsAsync();
-    finalStatus = status;
+  if (!isPushSupported()) return null;
+  const Notifications = await getNotificationsModule();
+  if (!Notifications) return null;
+
+  await ensureNotificationHandler();
+
+  try {
+    const { status: existing } = await Notifications.getPermissionsAsync();
+    let finalStatus = existing;
+    if (existing !== 'granted') {
+      const { status } = await Notifications.requestPermissionsAsync();
+      finalStatus = status;
+    }
+    if (finalStatus !== 'granted') return null;
+
+    const extra = Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined;
+    const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID ?? extra?.eas?.projectId;
+    const token = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
+    return token.data;
+  } catch {
+    return null;
   }
-  if (finalStatus !== 'granted') return null;
-  const extra = Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined;
-  const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID ?? extra?.eas?.projectId;
-  const token = await Notifications.getExpoPushTokenAsync(
-    projectId ? { projectId } : undefined
-  );
-  return token.data;
 }
 
 export async function saveExpoPushTokenToProfile(userId: string, token: string | null): Promise<void> {
